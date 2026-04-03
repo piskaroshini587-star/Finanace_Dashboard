@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Finance Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen" class="login">
+  <div class="login-box">
+    <h2>Welcome 👋</h2>
+    <p>Select your role</p>
+
+    <select id="loginRole">
+      <option value="">Select Role</option>
+      <option value="viewer">Viewer</option>
+      <option value="admin">Admin</option>
+    </select>
+
+    <button onclick="login()">Enter</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="container" style="display:none;">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2>💰 FinTrack</h2>
+
+    <ul>
+      <li onclick="scrollToSection('dashboardSection')" class="active">Dashboard</li>
+      <li onclick="scrollToSection('transactionsSection')">Transactions</li>
+      <li onclick="scrollToSection('insightsSection')">Insights</li>
+    </ul>
+
+    <div class="bottom">
+      <button onclick="toggleDarkMode()">🌙</button>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <h1>Dashboard</h1>
+      <button onclick="exportCSV()">Export CSV</button>
+    </div>
+
+    <!-- DASHBOARD SECTION -->
+    <section id="dashboardSection">
+
+      <div class="cards">
+        <div class="card gradient">
+          <h3>Balance</h3>
+          <p id="balance">₹0</p>
+        </div>
+
+        <div class="card">
+          <h3>Income</h3>
+          <p id="income">₹0</p>
+        </div>
+
+        <div class="card">
+          <h3>Expenses</h3>
+          <p id="expense">₹0</p>
+        </div>
+      </div>
+
+      <div class="charts">
+        <div class="chart-box">
+          <h3>Balance Trend</h3>
+          <canvas id="lineChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+          <h3>Category Breakdown</h3>
+          <canvas id="pieChart"></canvas>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- CONTROLS -->
+    <section class="controls">
+      <input type="text" id="search" placeholder="Search...">
+      <select id="filter">
+        <option value="all">All</option>
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+      <input type="month" id="monthFilter">
+    </section>
+
+    <!-- TRANSACTIONS -->
+    <section id="transactionsSection" class="transactions">
+      <h2>Transactions</h2>
+      <ul id="transactionList"></ul>
+      <p id="emptyState">No transactions 😔</p>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="adminSection" class="admin">
+      <h2>Add Transaction</h2>
+      <input type="text" id="title" placeholder="Title">
+      <input type="number" id="amount" placeholder="Amount">
+      <select id="type">
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+      <input type="text" id="category" placeholder="Category">
+      <button onclick="addTransaction()">Add</button>
+    </section>
+
+    <!-- INSIGHTS -->
+    <section id="insightsSection" class="insights">
+      <h2>Insights</h2>
+      <p id="insightText"></p>
+    </section>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
